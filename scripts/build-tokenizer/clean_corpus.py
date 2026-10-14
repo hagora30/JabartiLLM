@@ -24,6 +24,21 @@ EVAL_SPLITS = {"phase1_eval" , "phase2_eval" }
 OUT_DIR = Path(__file__).parent / "output"
 
 
+def demo_normalizer():
+    print("TYPE B NORMALIZER (embeddable, runs at inference too)")
+
+    samples = [
+        "جُمْهُورِيَّةُ مِصْرَ الْعَرَبِيَّة",      # heavy diacritics
+        "أحمد إبراهيم آدم علىّ",                   # alef + ya variants
+        "The   United    States",                 # extra spaces
+    ]
+
+    for s in samples:
+        print(f"  raw       : {s}")
+        print(f"  normalized: {normalize_text(s)}")
+        print("="*30)
+        
+
 def download_and_filter():
     
     OUT_DIR.mkdir(exist_ok=True, parents=True)
@@ -68,6 +83,8 @@ def clean_phase(phase , input_path , output_path):
     cleaned_df.to_parquet(output_path, index=False)
     
 def main():
+    
+    demo_normalizer()
     download_and_filter()
     
     for name in TRAIN_SPLITS:
