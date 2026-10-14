@@ -1,0 +1,30 @@
+TOKENIZER SANITY CHECK RESULTS
+============================================================
+Vocabulary size: 32000
+Number of test examples: 4
+============================================================
+
+Input   : جُمْهُورِيَّةُ مِصْرَ الْعَرَبِيَّة عاصمتها القاهرة
+Tokens  : ['▁جمهورية', '▁مصر', '▁العربية', '▁عاصم', 'تها', '▁القاهرة']
+IDs     : [17771, 7954, 8970, 23272, 8378, 8572]
+Decoded : جمهورية مصر العربية عاصمتها القاهرة
+============================================================
+
+Input   : أحمد إبراهيم آدم وُلد في مصر
+Tokens  : ['▁احمد', '▁ابراهيم', '▁ادم', '▁ولد', '▁في', '▁مصر']
+IDs     : [8417, 9555, 18431, 9812, 7677, 7954]
+Decoded : احمد ابراهيم ادم ولد في مصر
+============================================================
+
+Input   : The United States and the United Nations signed the agreement
+Tokens  : ['▁The', '▁United', '▁States', '▁and', '▁the', '▁United', '▁Nations', '▁signed', '▁the', '▁agreement']
+IDs     : [7776, 8717, 9649, 7666, 7638, 8717, 10776, 11694, 7638, 11095]
+Decoded : The United States and the United Nations signed the agreement
+============================================================
+
+Input   : machine learning models require large amounts of training data
+Tokens  : ['▁machine', '▁learning', '▁models', '▁require', '▁large', '▁amounts', '▁of', '▁training', '▁data']
+IDs     : [21601, 20330, 26158, 16930, 9487, 29060, 7650, 13159, 17257]
+Decoded : machine learning models require large amounts of training data
+============================================================
+
