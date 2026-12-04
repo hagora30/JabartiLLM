@@ -33,7 +33,7 @@ class GPT(nn.Module):
         self.lm_head = nn.Linear(config.d_model, config.vocab_size, bias=False)
 
         if config.tie_weights:
-            self.lm_head.weight = self.embedding.token_embedding.weight
+            self.lm_head.weight = self.embedding.token_embeddings.weight
 
         self.apply(self._init_weights)
         self._scale_residual_projections()
@@ -114,7 +114,7 @@ class GPT(nn.Module):
 
         total = sum( p.numel() for p in self.parameters() )
         if non_embedding:
-            total -= self.embedding.position_embedding.weight.numel()
-            total -= self.embedding.token_embedding.weight.numel()
+            total -= self.embedding.position_embeddings.weight.numel()
+            total -= self.embedding.token_embeddings.weight.numel()
 
         return total
