@@ -32,3 +32,7 @@ class InputEmbeddings(nn.Module):
         pos = self.position_embeddings(positions)
 
         return self.dropout(toekns + pos) # (B, seq_length, d_model)
+
+
+# Keep the singular public name used by the model and package API.
+InputEmbedding = InputEmbeddings
