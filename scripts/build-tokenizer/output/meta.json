@@ -1,0 +1,14 @@
+{
+  "repo": "bakrianoo/jabarti-llm-dataset",
+  "dtype": "uint16",
+  "vocab_size": 32000,
+  "shuffle_seed": 1234,
+  "train": {
+    "documents": 7053893,
+    "tokens": 729562657
+  },
+  "eval": {
+    "documents": 114259,
+    "tokens": 11728528
+  }
+}
