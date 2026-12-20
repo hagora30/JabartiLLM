@@ -168,3 +168,4 @@ python -m app                                      # http://127.0.0.1:8000
 ## Data and attribution
 
 Text and question–answer pairs come from the public [`bakrianoo/jabarti-llm-dataset`](https://huggingface.co/datasets/bakrianoo/jabarti-llm-dataset) on Hugging Face; check its license before redistributing weights or data derived from it. The model code, training runs, evaluation, retrieval experiments and this interface were built for this project. The name honours ʿAbd al-Raḥmān al-Jabartī, the Egyptian chronicler of the late 18th and early 19th centuries.
+
