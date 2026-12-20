@@ -150,20 +150,34 @@ python -m app                                      # http://127.0.0.1:8000
 
 `python -m app --mock` starts the interface with a placeholder backend for front-end work; it is clearly labelled in the UI and the capture tool refuses to record it. Tests (no GPU or weights needed): `pytest tests`.
 
+## Repository layout
+
+| Folder | Contents |
+| --- | --- |
+| `app/` | FastAPI backend and web interface |
+| `jabarti_llm/` | Model, tokenizer, data, retrieval and training package |
+| `train/` | Local pretraining and fine-tuning entry points |
+| `cloud/` | Modal data, training, RAG and upload jobs |
+| `evaluation/` | Model comparisons, tokenizer, retrieval and decoding evaluations |
+| `tools/` | Dataset utilities, Trackio helpers, demo capture and migration script |
+| `results/` | Experiment logs, tables and generated plots |
+| `docs/` | README assets, screenshots and historical project notes |
+| `archive/run1/` | Superseded first-run scripts and comparisons |
+
 ## Reproduce the experiments
 
-| Experiment | Command | Observed cost |
-| --- | --- | --- |
-| Pack pretraining data | `modal run modal_build_data.py` | CPU, cents |
-| Pretrain (4 epochs) | `modal run --detach modal_pretrain.py --epochs 4` | A100-40GB |
-| LoRA rank ablation | `modal run modal_finetune_v2.py --ranks 8,16,64,256 --epochs 15` | ≈ $0.8 per run |
-| Base vs fine-tuned | `python compare_base_vs_finetuned.py --base-checkpoint … --finetuned-checkpoint …` | local |
-| Per-language, leakage, bits/byte | `python eval_breakdown.py --base-checkpoint … --finetuned-checkpoint …` | local |
-| Tokenizer comparison | `python tokenizer_fertility.py` | local |
-| Qwen baseline | `modal run baseline_qwen.py` | cents |
-| Retrieval recall | `modal run modal_rag_retrieval.py` | cents |
-| Controlled RAG experiment | `modal run modal_rag.py --stage prep`, then `--stage train`, then `--stage eval` | ≈ $1.25 for the RAG model |
-| Decoding study | `modal run modal_decoding_eval.py` | cents |
+| Experiment | Command |
+| --- | --- |
+| Pack pretraining data | `modal run cloud/modal_build_data.py` |
+| Pretrain (4 epochs) | `modal run --detach cloud/modal_pretrain.py --epochs 4` |
+| LoRA rank ablation | `modal run cloud/modal_finetune.py --ranks 8,16,64,256 --epochs 15` |
+| Base vs fine-tuned | `python evaluation/compare_base_vs_finetuned.py --base-checkpoint … --finetuned-checkpoint …` |
+| Per-language, leakage, bits/byte | `python evaluation/eval_breakdown.py --base-checkpoint … --finetuned-checkpoint …` |
+| Tokenizer comparison | `python evaluation/tokenizer_fertility.py` |
+| Qwen baseline | `modal run evaluation/baseline_qwen.py` |
+| Retrieval recall | `modal run evaluation/modal_rag_retrieval.py` |
+| Controlled RAG experiment | `modal run cloud/modal_rag.py --stage prep`, then `--stage train`, then `--stage eval` |
+| Decoding study | `modal run evaluation/modal_decoding_eval.py` |
 
 ## Data and attribution
 
