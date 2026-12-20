@@ -1,0 +1,7 @@
+       tokenizer  vocab  ar tokens/word  ar bytes/token  en tokens/word  en bytes/token
+ Jabarti (yours)  32000            1.43            7.42            1.44            4.53
+            gpt2  50257            5.80            1.83            1.43            4.55
+    Qwen2.5-0.5B 151665            2.27            4.67            1.46            4.46
+      bloom-560m 250680            1.56            6.82            1.39            4.70
+xlm-roberta-base 250002            1.76            6.02            1.55            4.21
+    aragpt2-base  64000            1.40            7.56            2.48            2.63
