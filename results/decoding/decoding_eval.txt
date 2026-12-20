@@ -1,0 +1,8 @@
+| setting | ended with EOS % | looping answers % | mean words | token-F1 vs reference % |
+| --- | ---: | ---: | ---: | ---: |
+| greedy (current) | 98.0 | 7.0 | 19.9 | 45.5 |
+| no-repeat 3-gram | 100.0 | 0.0 | 19.3 | 46.3 |
+| no-repeat 4-gram | 100.0 | 0.5 | 19.2 | 46.1 |
+| no-repeat 6-gram | 100.0 | 3.0 | 19.3 | 46.0 |
+| penalty 1.15 | 100.0 | 0.0 | 19.2 | 45.9 |
+| 4-gram + penalty 1.1 | 100.0 | 0.0 | 19.1 | 46.0 |
