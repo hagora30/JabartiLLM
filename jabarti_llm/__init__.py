@@ -11,29 +11,24 @@ from jabarti_llm.model import (
     GPT,
     FeedForward,
     InputEmbedding,
+    LoRALinear,
     MultiHeadAttention,
     TransformerBlock,
+    apply_lora,
+    merge_lora,
 )
 from jabarti_llm.tokenizer import Tokenizer
+from jabarti_llm.training import (
+    Tracker,
+    Trainer,
+    freeze_all,
+    load_checkpoint,
+    model_config_from_checkpoint,
+    save_checkpoint,
+    unfreeze_tail,
+)
+
 __version__ = "0.1.0"
-
-_TRAINING_EXPORTS = {
-    "Tracker",
-    "Trainer",
-    "freeze_all",
-    "load_checkpoint",
-    "model_config_from_checkpoint",
-    "save_checkpoint",
-    "unfreeze_tail",
-}
-
-
-def __getattr__(name):
-    if name in _TRAINING_EXPORTS:
-        from jabarti_llm import training
-
-        return getattr(training, name)
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 __all__ = [
     "GPT",
@@ -41,6 +36,7 @@ __all__ = [
     "FeedForward",
     "GenerationConfig",
     "InputEmbedding",
+    "LoRALinear",
     "ModelConfig",
     "MultiHeadAttention",
     "PackedDataset",
@@ -49,6 +45,7 @@ __all__ = [
     "Trainer",
     "TrainingConfig",
     "TransformerBlock",
+    "apply_lora",
     "chat_collate_fn",
     "collate_fn",
     "format_chat",
@@ -56,7 +53,8 @@ __all__ = [
     "generate",
     "generate_ids",
     "load_checkpoint",
+    "merge_lora",
     "model_config_from_checkpoint",
     "save_checkpoint",
-    "unfreeze_tail",
+    "unfreeze_tail"
 ]
