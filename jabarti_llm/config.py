@@ -1,4 +1,3 @@
-
 """
 config.py -- the single source of truth for every model dimension
 """
@@ -69,6 +68,11 @@ class GenerationConfig:
                                   
     use_cache: bool = True      
     seed: int | None = None      
+
+    # Repetition controls (defaults leave behaviour unchanged). Both look only at the
+    # tokens generated so far, never at the prompt, so answers may still quote the question.
+    repetition_penalty: float = 1.0   # >1 discourages tokens already generated (CTRL-style)
+    no_repeat_ngram_size: int = 0     # >0 forbids repeating any n-token sequence already generated
 
     @classmethod
     def greedy(cls):
