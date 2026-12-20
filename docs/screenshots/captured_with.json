@@ -1,0 +1,20 @@
+{
+  "captured_at": "2026-12-20 17:46:32",
+  "backend": {
+    "ok": true,
+    "mock": false,
+    "device": "cpu",
+    "params_m": 42.1,
+    "models": {
+      "closedbook": true,
+      "rag": true
+    },
+    "retrieval": true
+  },
+  "questions": [
+    "من كان زوج صوبكمساف؟",
+    "What profession did Henry Jacques Ninio pursue after completing his studies in Adelaide?",
+    "ما اللقب الديني الذي حملته كمسيت؟",
+    "متى ولدت كريمة كمال؟"
+  ]
+}
