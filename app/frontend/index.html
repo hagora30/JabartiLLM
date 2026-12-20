@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jabarti · الجبرتي — a small bilingual model for questions about Egypt</title>
+  <meta name="description" content="Jabarti is a 42M-parameter Arabic/English language model built from scratch, with retrieval over Egypt-domain sources.">
+  <link rel="icon" href="/static/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <rect x="5" y="18" width="48" height="28" rx="14" fill="none" stroke="currentColor" stroke-width="3.5"/>
+    <line x1="58.5" y1="14" x2="58.5" y2="50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="19" y1="26.5" x2="41" y2="26.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <line x1="19" y1="32" x2="35" y2="32" stroke="var(--rubric)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="19" y1="37.5" x2="45.5" y2="37.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="12.3" cy="32" r="1.9" fill="var(--rubric)"/>
+  </symbol>
+</svg>
+
+<div class="mock-ribbon" id="mockRibbon" hidden>Mock mode — placeholder output for interface development, not produced by the model</div>
+
+<header class="topbar">
+  <a class="brand" href="#ask" aria-label="Jabarti home">
+    <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand-text"><span class="brand-en">Jabarti</span><span class="brand-ar" lang="ar">الجبرتي</span></span>
+  </a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#ask" data-view="ask">Ask</a>
+    <a href="#evidence" data-view="evidence">Evidence</a>
+    <a href="#about" data-view="about">About</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="status" id="status" title="Backend status"><i class="dot"></i><span id="statusText">connecting…</span></span>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ===================================================== ASK -->
+  <section id="view-ask" class="view" data-view="ask">
+    <div class="ask-grid">
+      <aside class="desk">
+        <form id="askForm" class="card composer" autocomplete="off">
+          <label for="question" class="eyebrow">Your question</label>
+          <textarea id="question" dir="auto" rows="4" maxlength="600" placeholder="Ask about Egypt…  ·  اسأل عن مصر…" required></textarea>
+          <div class="composer-meta"><span class="lang-tag" id="langTag">—</span><span id="charCount">0 / 600</span></div>
+
+          <div class="field">
+            <span class="eyebrow" id="modeLabel">Mode</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="modeLabel" id="modeGroup">
+              <button type="button" role="radio" aria-checked="false" data-mode="closedbook">Closed-book</button>
+              <button type="button" role="radio" aria-checked="true"  data-mode="rag">With sources</button>
+              <button type="button" role="radio" aria-checked="false" data-mode="compare">Compare</button>
+            </div>
+            <p class="hint" id="modeHint"></p>
+          </div>
+
+          <div class="field options">
+            <label class="switch"><input type="checkbox" id="repeatGuard" checked><span class="track"><i></i></span><span class="switch-label">Repeat guard <small>blocks repeated 3-token loops</small></span></label>
+            <label class="range"><span class="range-label">Max answer length <output id="maxTokensOut">120</output> tokens</span><input type="range" id="maxTokens" min="40" max="200" step="10" value="120"></label>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="askBtn" type="submit">Ask <kbd>Ctrl&nbsp;↵</kbd></button>
+            <button class="btn ghost" id="stopBtn" type="button" hidden>Stop</button>
+          </div>
+        </form>
+
+        <section class="card examples" aria-labelledby="exHeading">
+          <h2 class="eyebrow" id="exHeading">Questions from unseen articles</h2>
+          <ul id="exampleList" class="example-list"></ul>
+          <p class="hint">Taken from articles held out of fine-tuning. Some answers will be wrong — that is part of the picture.</p>
+        </section>
+      </aside>
+
+      <section class="folio" aria-live="polite" aria-label="Answers">
+        <div id="emptyState" class="empty">
+          <svg class="empty-mark" aria-hidden="true"><use href="#mark"/></svg>
+          <h1>Ask about Egypt, in Arabic or English.</h1>
+          <p>Jabarti is a 42-million-parameter language model trained from scratch. With sources, it reads three passages retrieved from an Egypt-domain corpus before it answers. Closed-book, it answers from memory alone — use <em>Compare</em> to see the difference.</p>
+          <p class="caution">It is a research model. Fluent does not mean correct; check the passages shown beside every answer.</p>
+        </div>
+
+        <div id="results" hidden>
+          <div id="answers" class="answers"></div>
+          <section id="sourcesWrap" class="sources" hidden>
+            <header class="section-head"><h2>Passages the model was given</h2><span class="meta" id="retrievalMs"></span></header>
+            <ol id="sourceList" class="source-list"></ol>
+          </section>
+          <details id="promptWrap" class="prompt-inspector" hidden>
+            <summary>Exact prompt sent to the model</summary>
+            <div id="promptBody"></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================================================== EVIDENCE -->
+  <section id="view-evidence" class="view" data-view="evidence" hidden>
+    <header class="page-head">
+      <p class="eyebrow">Measured results</p>
+      <h1>What was built, and what it achieved.</h1>
+      <p class="lede">Every figure on this page is loaded from <code>docs/results.json</code>, which records numbers printed by the project's own evaluation scripts. Limitations are listed alongside the wins.</p>
+    </header>
+    <div class="tiles" id="tiles"></div>
+    <div class="evidence-grid" id="charts"></div>
+    <section class="limits"><header class="section-head"><h2>Limitations and negative results</h2></header><div class="limit-grid" id="limits"></div></section>
+  </section>
+
+  <!-- ===================================================== ABOUT -->
+  <section id="view-about" class="view about" data-view="about" hidden>
+    <header class="page-head">
+      <p class="eyebrow">About</p>
+      <h1>A small model, built end to end.</h1>
+      <p class="lede">Named for ʿAbd al-Raḥmān al-Jabartī, the Egyptian chronicler of the late 18th and early 19th centuries, the project asks how far a compact bilingual model can go when every stage — tokenizer, pretraining, fine-tuning, retrieval, decoding — is built and measured by hand.</p>
+    </header>
+    <svg class="pipeline" viewBox="0 0 960 190" role="img" aria-label="Pipeline: corpus, tokenizer, pretraining, fine-tuning, retrieval, answer">
+      <g class="pl-box"><rect x="10" y="40" width="140" height="70" rx="6"/><text x="80" y="70">Corpus</text><text x="80" y="92" class="sub">730M tokens</text></g>
+      <g class="pl-box"><rect x="185" y="40" width="140" height="70" rx="6"/><text x="255" y="70">BPE tokenizer</text><text x="255" y="92" class="sub">32k vocabulary</text></g>
+      <g class="pl-box"><rect x="360" y="40" width="140" height="70" rx="6"/><text x="430" y="70">Pretraining</text><text x="430" y="92" class="sub">42M · 4 epochs</text></g>
+      <g class="pl-box"><rect x="535" y="40" width="140" height="70" rx="6"/><text x="605" y="70">LoRA tuning</text><text x="605" y="92" class="sub">57k Q&amp;A pairs</text></g>
+      <g class="pl-box accent"><rect x="710" y="40" width="140" height="70" rx="6"/><text x="780" y="70">Answer</text><text x="780" y="92" class="sub">repeat guard</text></g>
+      <g class="pl-box nile"><rect x="535" y="130" width="315" height="48" rx="6"/><text x="692" y="159">Retriever · e5-small · 96k chunks · top-3</text></g>
+      <path class="pl-arrow" d="M150 75h35M325 75h35M500 75h35M675 75h35M692 130V110" />
+    </svg>
+    <div class="about-grid">
+      <article class="card"><h2>What is real here</h2><p>The web app loads the actual checkpoints and the actual retrieval index. Nothing on the Ask page is scripted: tokens stream from the model as it decodes. In <em>Compare</em> mode, both models start from the same pretrained weights and the same training articles; only the prompt differs.</p></article>
+      <article class="card"><h2>What to be careful about</h2><p>Forty-two million parameters is tiny. The model is good at the style and structure of answers and, with retrieval, at copying a short fact from a passage. It is not a reliable source on its own. The Evidence page lists where it fails.</p></article>
+      <article class="card"><h2>Data and credit</h2><p>Text and question–answer pairs come from the public <code>bakrianoo/jabarti-llm-dataset</code> on Hugging Face. Model code, training runs, evaluation, retrieval experiments and this interface were built for this project.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Jabarti · research prototype · answers can be wrong</span>
+  <span class="foot-meta" id="footMeta"></span>
+</footer>
+
+<script src="/static/js/app.js" defer></script>
+</body>
+</html>
