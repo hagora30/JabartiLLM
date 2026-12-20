@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="Jabarti — a 42M-parameter Arabic–English language model built from scratch, with retrieval over Egypt-domain sources" width="100%">
+  <img src="https://raw.githubusercontent.com/hagora30/Building-LLM-From-Scratch/main/docs/assets/banner.svg" alt="Jabarti — a 42M-parameter Arabic–English language model built from scratch, with retrieval over Egypt-domain sources" width="100%">
 </p>
 
 <p align="center">
@@ -27,13 +27,13 @@ All figures are recorded in [`docs/results.json`](docs/results.json), which also
 
 The web app runs the real checkpoints and the real retrieval index. Answers stream token by token; **Compare** mode asks the closed-book and retrieval-augmented models the same question; every answer sits beside the three passages the model was given and the exact prompt it received.
 
-<p align="center"><img src="docs/screenshots/demo.gif" alt="Screen recording of the Jabarti web app answering a question in Compare mode" width="86%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/hagora30/Building-LLM-From-Scratch/main/docs/screenshots/demo.gif" alt="Screen recording of the Jabarti web app answering a question in Compare mode" width="86%"></p>
 
 | Compare mode | Passages and exact prompt |
 | --- | --- |
-| <img src="docs/screenshots/02-compare-arabic.png" alt="Compare mode: closed-book and with-sources answers side by side"> | <img src="docs/screenshots/03-sources-and-prompt.png" alt="Retrieved passages with similarity scores and the prompt inspector"> |
+| <img src="https://raw.githubusercontent.com/hagora30/Building-LLM-From-Scratch/main/docs/screenshots/02-compare-arabic.png" alt="Compare mode: closed-book and with-sources answers side by side"> | <img src="https://raw.githubusercontent.com/hagora30/Building-LLM-From-Scratch/main/docs/screenshots/03-sources-and-prompt.png" alt="Retrieved passages with similarity scores and the prompt inspector"> |
 | **English, with sources** | **A failure case, left in on purpose** |
-| <img src="docs/screenshots/04-with-sources-english.png" alt="English question answered with retrieved sources"> | <img src="docs/screenshots/05-failure-case.png" alt="A question where retrieval missed and the answers are wrong"> |
+| <img src="https://raw.githubusercontent.com/hagora30/Building-LLM-From-Scratch/main/docs/screenshots/04-with-sources-english.png" alt="English question answered with retrieved sources"> | <img src="https://raw.githubusercontent.com/hagora30/Building-LLM-From-Scratch/main/docs/screenshots/05-failure-case.png" alt="A question where retrieval missed and the answers are wrong"> |
 
 <sub>Screenshots and the recording are produced by [`tools/capture_demo.py`](tools/capture_demo.py), which drives the running app, refuses to run against the mock backend, and records whatever the model actually outputs. Questions come from articles held out of fine-tuning.</sub>
 
