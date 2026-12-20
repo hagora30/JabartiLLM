@@ -1,0 +1,19 @@
+Eval rows used: 6379 (0 skipped for context length)
+
+Exact question overlap with train: 204 rows (3.20%)
+Exact answer overlap with train:   147 rows (2.30%)
+Rows in either:                    313 rows (4.91%)
+
+Language mix, first 4800 rows: ar 100%, en 0%
+Language mix, remaining rows: ar 11%, en 89%
+
+| Subset | Rows | Base loss | FT loss | Base ppl | FT ppl | Base bits/byte | FT bits/byte |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ALL | 6379 | 3.5023 | 2.3672 | 33.19 | 10.67 | 0.768 | 0.519 |
+| lang=ar | 4976 | 3.5771 | 2.3003 | 35.77 | 9.98 | 0.717 | 0.461 |
+| lang=en | 1403 | 3.2509 | 2.5923 | 25.81 | 13.36 | 1.044 | 0.833 |
+| CLEAN (no train overlap) | 6066 | 3.5054 | 2.3930 | 33.30 | 10.95 | 0.770 | 0.526 |
+| LEAKED (question or answer also in train) | 313 | 3.3828 | 1.3769 | 29.45 | 3.96 | 0.710 | 0.289 |
+
+bits/byte = answer negative log-likelihood (including EOS) divided by the UTF-8
+bytes of the reference answer; it does not depend on the tokenizer.
