@@ -1,0 +1,327 @@
+{
+  "_about": "Single source of truth for every number shown in the README and the web UI. Each value was printed by a script run during this project; see the 'source' fields.",
+  "model": {
+    "name": "Jabarti",
+    "params_m": 42.1,
+    "layers": 8,
+    "heads": 8,
+    "d_model": 512,
+    "context": 1024,
+    "vocab": 32000,
+    "source": "param count = 50,504,704 total - 8,388,608 LoRA(r=256) trainable, from the fine-tuning log"
+  },
+  "pretraining": {
+    "train_tokens": 729562657,
+    "train_docs": 7053893,
+    "eval_tokens": 11728528,
+    "eval_docs": 114259,
+    "epochs": 4,
+    "final_step": 12712,
+    "effective_batch_sequences": 224,
+    "lr": "6e-4 cosine, 500 warmup steps",
+    "hardware": "1x A100-40GB, bf16 autocast",
+    "eval_loss": 3.5497,
+    "eval_loss_step": 12500,
+    "eval_ppl": 34.8,
+    "source": "packed-data meta.json; pretrain.log (last eval line); pretrain_final.pt step check"
+  },
+  "tokenizer": {
+    "note": "Tokens per word and UTF-8 bytes per token on 3,000 Arabic and 3,000 English Q&A texts from the fine-tuning set. Lower tokens/word is better.",
+    "rows": [
+      {
+        "name": "Jabarti (this project)",
+        "vocab": 32000,
+        "ar_tpw": 1.43,
+        "en_tpw": 1.44,
+        "ar_bpt": 7.42,
+        "en_bpt": 4.53
+      },
+      {
+        "name": "AraGPT2-base",
+        "vocab": 64000,
+        "ar_tpw": 1.4,
+        "en_tpw": 2.48,
+        "ar_bpt": 7.56,
+        "en_bpt": 2.63
+      },
+      {
+        "name": "BLOOM-560m",
+        "vocab": 250680,
+        "ar_tpw": 1.56,
+        "en_tpw": 1.39,
+        "ar_bpt": 6.82,
+        "en_bpt": 4.7
+      },
+      {
+        "name": "XLM-RoBERTa-base",
+        "vocab": 250002,
+        "ar_tpw": 1.76,
+        "en_tpw": 1.55,
+        "ar_bpt": 6.02,
+        "en_bpt": 4.21
+      },
+      {
+        "name": "Qwen2.5-0.5B",
+        "vocab": 151665,
+        "ar_tpw": 2.27,
+        "en_tpw": 1.46,
+        "ar_bpt": 4.67,
+        "en_bpt": 4.46
+      },
+      {
+        "name": "GPT-2",
+        "vocab": 50257,
+        "ar_tpw": 5.8,
+        "en_tpw": 1.43,
+        "ar_bpt": 1.83,
+        "en_bpt": 4.55
+      }
+    ],
+    "caveat": "The test text is Egypt-focused Q&A close to the tokenizer's training domain; the other tokenizers are general-purpose."
+  },
+  "finetune": {
+    "pairs_train": 57488,
+    "pairs_eval": 6379,
+    "train_ar": 44947,
+    "train_en": 12541,
+    "rank_ablation": {
+      "epochs": 15,
+      "metric": "best held-out answer loss (lower is better)",
+      "rows": [
+        {
+          "r": 8,
+          "trainable_m": 0.26,
+          "best_eval": 2.5449
+        },
+        {
+          "r": 16,
+          "trainable_m": 0.52,
+          "best_eval": 2.4945
+        },
+        {
+          "r": 64,
+          "trainable_m": 2.1,
+          "best_eval": 2.4031
+        },
+        {
+          "r": 256,
+          "trainable_m": 8.39,
+          "best_eval": 2.3585
+        }
+      ],
+      "long_run": {
+        "r": 64,
+        "epochs": 100,
+        "best_eval": 2.3823,
+        "best_step": 12800,
+        "last_eval": 2.3908,
+        "cost_usd": 5.56,
+        "short_run_cost_usd": 0.79
+      },
+      "note": "Rank mattered more than epochs: rank 256 at 15 epochs (2.361 final) beat rank 64 at 100 epochs (2.391 final) for about one seventh of the compute."
+    },
+    "base_vs_finetuned": {
+      "model": "LoRA rank 256, 15 epochs; evaluated on all 6,379 held-out Q&A pairs (answer tokens only)",
+      "base_loss": 3.5023,
+      "ft_loss": 2.3672,
+      "base_ppl": 33.19,
+      "ft_ppl": 10.67,
+      "clean": {
+        "rows": 6066,
+        "base_loss": 3.5054,
+        "ft_loss": 2.393,
+        "base_ppl": 33.3,
+        "ft_ppl": 10.95,
+        "bits_per_byte": {
+          "base": 0.77,
+          "ft": 0.526,
+          "qwen": 0.811
+        }
+      },
+      "by_language": {
+        "ar": {
+          "rows": 4976,
+          "base_loss": 3.5771,
+          "ft_loss": 2.3003,
+          "base_ppl": 35.77,
+          "ft_ppl": 9.98
+        },
+        "en": {
+          "rows": 1403,
+          "base_loss": 3.2509,
+          "ft_loss": 2.5923,
+          "base_ppl": 25.81,
+          "ft_ppl": 13.36
+        }
+      },
+      "bits_per_byte": {
+        "all": {
+          "base": 0.768,
+          "ft": 0.519,
+          "qwen": 0.811
+        },
+        "ar": {
+          "base": 0.717,
+          "ft": 0.461,
+          "qwen": 0.805
+        },
+        "en": {
+          "base": 1.044,
+          "ft": 0.833,
+          "qwen": 0.845
+        }
+      },
+      "previous_attempt": {
+        "base_loss": 3.7579,
+        "ft_loss": 2.4726,
+        "base_ppl": 42.86,
+        "ft_ppl": 11.85
+      },
+      "qwen_caveat": "Qwen2.5-0.5B-Instruct was scored zero-shot; Jabarti was fine-tuned on this question style. This is an in-domain comparison, not a general-ability one."
+    }
+  },
+  "retrieval": {
+    "embedder": "multilingual-e5-small",
+    "corpus_chunks": 96487,
+    "questions": 6000,
+    "recall": {
+      "1": 59.9,
+      "3": 86.9,
+      "5": 94.1,
+      "10": 97.7
+    },
+    "recall_ar": {
+      "1": 53.6,
+      "3": 84.9,
+      "5": 93.3,
+      "10": 97.4
+    },
+    "recall_en": {
+      "1": 91.3,
+      "3": 96.6,
+      "5": 98.1,
+      "10": 99.2
+    },
+    "note": "A hit means a retrieved chunk comes from the correct source article (6,000 random training questions; the retriever is not trained)."
+  },
+  "rag_experiment": {
+    "design": "Same base model, same data, same settings. 1,500 articles were held out entirely; one model answers from the question alone, the other from the question plus the top-3 retrieved passages (180 tokens each). 4,840 held-out questions.",
+    "rows": 4840,
+    "heldout_articles": 1500,
+    "retrieval_hit_at_3_heldout": 81.0,
+    "bits_per_byte_by_type": [
+      {
+        "type": "factual",
+        "rows": 1497,
+        "closedbook": 0.474,
+        "rag": 0.325
+      },
+      {
+        "type": "temporal",
+        "rows": 1529,
+        "closedbook": 0.416,
+        "rag": 0.301
+      },
+      {
+        "type": "analytical",
+        "rows": 1498,
+        "closedbook": 0.573,
+        "rag": 0.527
+      },
+      {
+        "type": "synthesis",
+        "rows": 226,
+        "closedbook": 0.668,
+        "rag": 0.594
+      },
+      {
+        "type": "unanswerable",
+        "rows": 90,
+        "closedbook": 0.093,
+        "rag": 0.102
+      }
+    ],
+    "overall": {
+      "closedbook": 0.52,
+      "rag": 0.434
+    },
+    "by_language": {
+      "ar": {
+        "closedbook": 0.462,
+        "rag": 0.377
+      },
+      "en": {
+        "closedbook": 0.814,
+        "rag": 0.728
+      }
+    },
+    "by_retrieval": {
+      "found": {
+        "rows": 3919,
+        "closedbook": 0.518,
+        "rag": 0.421
+      },
+      "missed": {
+        "rows": 921,
+        "closedbook": 0.531,
+        "rag": 0.502
+      }
+    },
+    "caveat": "Reference answers were written by an LLM from the same source text the retriever returns, so context is unusually informative. Bits/byte rewards matching the reference wording and does not measure factual correctness.",
+    "rag_run_cost_usd": 1.25
+  },
+  "decoding": {
+    "n": 200,
+    "rows": [
+      {
+        "setting": "Greedy (before)",
+        "loops_pct": 7.0,
+        "eos_pct": 98.0,
+        "f1": 45.5
+      },
+      {
+        "setting": "No-repeat 3-gram (used)",
+        "loops_pct": 0.0,
+        "eos_pct": 100.0,
+        "f1": 46.3
+      },
+      {
+        "setting": "No-repeat 4-gram",
+        "loops_pct": 0.5,
+        "eos_pct": 100.0,
+        "f1": 46.1
+      },
+      {
+        "setting": "No-repeat 6-gram",
+        "loops_pct": 3.0,
+        "eos_pct": 100.0,
+        "f1": 46.0
+      },
+      {
+        "setting": "Repetition penalty 1.15",
+        "loops_pct": 0.0,
+        "eos_pct": 100.0,
+        "f1": 45.9
+      }
+    ],
+    "note": "Loop = some 3-word sequence repeated three or more times. Token-F1 differences are within noise; the claim is no degradation."
+  },
+  "limitations": [
+    {
+      "title": "Retrieval similarity cannot reliably flag unanswerable questions",
+      "body": "AUROC 0.68 overall (Arabic 0.71, English 0.57). Abstaining on low similarity would catch 26% of unanswerable Arabic questions at the cost of refusing 10% of answerable ones, so no such gate is used."
+    },
+    {
+      "title": "Part of the evaluation set overlaps the training set",
+      "body": "4.9% of eval rows (313 of 6,379) repeat a training question or answer, and 198 of 1,959 eval titles also appear in training. The fine-tuned model scores much better on the overlapping rows (loss 1.38 vs 2.39), so headline numbers also report the clean subset."
+    },
+    {
+      "title": "'Unanswerable' labels are noisy",
+      "body": "Some questions labelled unanswerable are answered by another chunk of the same article, which is why refusal behaviour was not compared between models."
+    },
+    {
+      "title": "A 42M-parameter model can state fluent but wrong facts",
+      "body": "Retrieval helps most when the answer is a short explicit fact in the passage (factual and temporal questions). Analytical and synthesis questions improve far less, and retrieval misses can make answers worse."
+    }
+  ]
+}
