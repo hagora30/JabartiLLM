@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 330" width="1280" height="330" role="img" aria-label="Jabarti — a small bilingual language model for questions about Egypt">
+  <rect width="1280" height="330" fill="#EEE8DB"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="328.5" fill="none" stroke="#B9AF99" stroke-width="1.5"/>
+  <g transform="translate(62 64) scale(2.55)">
+    <rect x="5" y="18" width="48" height="28" rx="14" fill="none" stroke="#1C1A16" stroke-width="3.5"/>
+    <line x1="58.5" y1="14" x2="58.5" y2="50" stroke="#1C1A16" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="19" y1="26.5" x2="41" y2="26.5" stroke="#1C1A16" stroke-width="3" stroke-linecap="round"/>
+    <line x1="19" y1="32" x2="35" y2="32" stroke="#9B3A24" stroke-width="3" stroke-linecap="round"/>
+    <line x1="19" y1="37.5" x2="45.5" y2="37.5" stroke="#1C1A16" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="12.3" cy="32" r="1.9" fill="#9B3A24"/>
+  </g>
+  <text x="262" y="146" font-family="Fraunces, 'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="88" font-weight="600" fill="#1C1A16" letter-spacing="-2">Jabarti</text>
+  <text x="1218" y="136" text-anchor="end" font-family="Amiri, 'Noto Naskh Arabic', 'Traditional Arabic', 'Segoe UI', serif" font-size="70" font-weight="700" fill="#9B3A24">الجبرتي</text>
+  <text x="264" y="198" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#57514A">A 42M-parameter Arabic–English language model built from scratch,</text>
+  <text x="264" y="228" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#57514A">with retrieval over Egypt-domain sources.</text>
+  <line x1="62" y1="262" x2="1218" y2="262" stroke="#B9AF99" stroke-width="1"/>
+  <g font-family="Fraunces, 'Source Serif 4', Georgia, serif" font-weight="600" font-size="26" fill="#1C1A16">
+    <text x="62" y="293">42.1M</text><text x="352" y="293">730M</text><text x="642" y="293" fill="#9B3A24">33 → 10.7</text><text x="932" y="293" fill="#9B3A24">−17%</text>
+  </g>
+  <g font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#857E71">
+    <text x="160" y="293">parameters</text><text x="440" y="293">training tokens</text><text x="772" y="293">answer perplexity</text><text x="1014" y="293">bits/byte with sources</text>
+  </g>
+</svg>
