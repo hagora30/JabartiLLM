@@ -1,0 +1,26 @@
+coverage [train]: 93.4% of 57488 Q&A rows have gold chunks
+coverage [eval]: 0.0% of 6379 Q&A rows have gold chunks
+model: intfloat/multilingual-e5-small; sampled train rows with gold chunks: 6000
+
+| ALL | rows | R@1 | R@3 | R@5 | R@10 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ALL | 6000 | 59.9 | 86.9 | 94.1 | 97.7 |
+
+| language | rows | R@1 | R@3 | R@5 | R@10 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ar | 4994 | 53.6 | 84.9 | 93.3 | 97.4 |
+| en | 1006 | 91.3 | 96.6 | 98.1 | 99.2 |
+
+| type | rows | R@1 | R@3 | R@5 | R@10 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| analytical | 1810 | 69.4 | 92.0 | 97.2 | 99.0 |
+| factual | 1833 | 54.9 | 85.1 | 94.1 | 97.8 |
+| synthesis | 255 | 68.6 | 88.6 | 94.9 | 97.6 |
+| temporal | 1961 | 55.8 | 84.4 | 92.0 | 96.8 |
+| unanswerable | 141 | 44.7 | 75.2 | 83.7 | 92.2 |
+
+| difficulty | rows | R@1 | R@3 | R@5 | R@10 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| easy | 2905 | 52.5 | 82.8 | 92.1 | 97.0 |
+| hard | 1773 | 69.3 | 92.0 | 97.2 | 99.0 |
+| medium | 1322 | 63.6 | 88.8 | 94.4 | 97.4 |
