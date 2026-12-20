@@ -1,0 +1,21 @@
+rows 57488; unanswerable 1203
+
+| group | unanswerable | AUROC top-1 score | AUROC top1-top2 gap |
+| --- | ---: | ---: | ---: |
+| ALL | 1203 | 0.678 | 0.542 |
+| ar | 980 | 0.713 | 0.533 |
+| en | 223 | 0.571 | 0.562 |
+
+Abstain when top-1 similarity < threshold (threshold set so a given share of ANSWERABLE
+questions would be wrongly refused):
+
+| language | wrong refusals | unanswerable caught |
+| --- | ---: | ---: |
+| ar | 5% | 14.2% |
+| ar | 10% | 26.4% |
+| ar | 20% | 46.7% |
+| en | 5% | 4.9% |
+| en | 10% | 8.5% |
+| en | 20% | 20.6% |
+
+AUROC 0.5 = no signal, 1.0 = perfect.
