@@ -4,6 +4,32 @@ from jabarti_llm.generation.sampling import sample
 from jabarti_llm.data.chat import format_chat, system_for
 
 
+def banned_ngram_tokens(generated, n):
+    """Tokens that would complete an n-gram already present in `generated`."""
+    if n < 2 or len(generated) < n - 1:
+        return []
+    prefix = tuple(generated[-(n - 1):])
+    return [generated[i + n - 1] for i in range(len(generated) - n + 1)
+            if tuple(generated[i:i + n - 1]) == prefix]
+
+
+def apply_repetition_controls(logits, generated, config):
+    """Penalise / forbid repeats among the generated tokens only. Returns new logits."""
+    penalty = getattr(config, "repetition_penalty", 1.0)
+    n = getattr(config, "no_repeat_ngram_size", 0)
+    if (penalty == 1.0 and n < 2) or not generated:
+        return logits
+    logits = logits.clone()
+    if penalty != 1.0:
+        idx = torch.tensor(sorted(set(generated)), device=logits.device)
+        vals = logits[idx]
+        logits[idx] = torch.where(vals > 0, vals / penalty, vals * penalty)
+    banned = banned_ngram_tokens(generated, n)
+    if banned:
+        logits[torch.tensor(sorted(set(banned)), device=logits.device)] = float("-inf")
+    return logits
+
+
 @torch.no_grad()
 def generate_ids(model, prompt_ids, config, eos_id=None, device=None):
     """Continue prompt_ids, returning prompt and continuation together.
@@ -24,6 +50,8 @@ def generate_ids(model, prompt_ids, config, eos_id=None, device=None):
 
     next_input = ids
     kv_caches = None
+    prompt_len = len(prompt_ids)
+    generated = []
 
     for _ in range(config.max_new_tokens):
         if ids.size(1) >= max_seq_len:
@@ -36,7 +64,9 @@ def generate_ids(model, prompt_ids, config, eos_id=None, device=None):
         kv_caches = updated_caches
 
         # (1, T, vocab) -> (vocab,): only the last position predicts the next token
-        next_id = sample(logits[0, -1], config, generator=generator)
+        step_logits = apply_repetition_controls(logits[0, -1], generated, config)
+        next_id = sample(step_logits, config, generator=generator)
+        generated.append(next_id)
 
         ids = torch.cat([ids, torch.tensor([[next_id]], device=device)], dim=1)
 
