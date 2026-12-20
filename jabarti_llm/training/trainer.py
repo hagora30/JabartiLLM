@@ -73,6 +73,15 @@ class Trainer:
 
         self.step = 0
 
+        # Mixed precision: bf16 autocast on CUDA (weights stay fp32, so no
+        # GradScaler is needed) plus TF32 for any remaining fp32 matmuls.
+        self.use_amp = (
+            self.device.type == "cuda" and torch.cuda.is_bf16_supported()
+        )
+        if self.device.type == "cuda":
+            torch.backends.cuda.matmul.allow_tf32 = True
+            torch.backends.cudnn.allow_tf32 = True
+
         torch.manual_seed(config.seed)
 
         self.optimizer = self._build_optimizer()
@@ -139,10 +148,14 @@ class Trainer:
         total_loss = 0.0
         for _ in range(self.config.accumulation_steps):
             batch = self._to_device(next(batches))
-            logits, _, _ = self.model(batch["input_ids"])
-            loss = document_cross_entropy(
-                logits, batch["targets"], self.model.config.pad_id,
-            ) / self.config.accumulation_steps
+            with torch.autocast(
+                device_type=self.device.type, dtype=torch.bfloat16,
+                enabled=self.use_amp,
+            ):
+                logits, _, _ = self.model(batch["input_ids"])
+                loss = document_cross_entropy(
+                    logits, batch["targets"], self.model.config.pad_id,
+                ) / self.config.accumulation_steps
             loss.backward()
             total_loss += loss.item()
 
@@ -181,8 +194,12 @@ class Trainer:
         total, batches = 0.0, 0
         for batch in itertools.islice(self.eval_loader, self.config.eval_batches):
             batch = self._to_device(batch)
-            _, loss, _ = self.model(batch["input_ids"], targets=batch["targets"])
-            total += loss.item()
+            with torch.autocast(
+                device_type=self.device.type, dtype=torch.bfloat16,
+                enabled=self.use_amp,
+            ):
+                _, loss, _ = self.model(batch["input_ids"], targets=batch["targets"])
+            total += loss.float().item()
             batches += 1
 
         self.model.train()
@@ -295,7 +312,3 @@ class Trainer:
             )
 
         self.model.train()
-
-
-
-        
