@@ -1,0 +1,12 @@
+Model: Qwen/Qwen2.5-0.5B-Instruct (494M params)
+Rows scored: 6379 (0 skipped for length)
+
+| Subset | Rows | Qwen2.5-0.5B-Instruct bits/byte | Jabarti r256 bits/byte |
+| --- | ---: | ---: | ---: |
+| ALL | 6379 | 0.811 | 0.519 |
+| lang=ar | 4976 | 0.805 | 0.461 |
+| lang=en | 1403 | 0.845 | 0.833 |
+| CLEAN | 6066 | 0.811 | 0.526 |
+
+Lower is better. Qwen was trained on far more data and is ~12x larger,
+so expect it to win; the point is the size of the gap.
