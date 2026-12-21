@@ -1,24 +1,33 @@
-*.parquet
-
-# --- python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.venv/
-venv/
-# --- model weights and generated artefacts
-*.pt
-*.pth
-checkpoints/
-artifacts/
-hf_upload/
-# --- web app downloads and recording scratch space
-app/assets/
-docs/screenshots/_video/
-# --- local tooling state
-replay_cache.json
-reorg_manifest.json
-.trackio/
+*.parquet
+
+# --- python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+# --- model weights and generated artefacts
+*.pt
+*.pth
+checkpoints/
+artifacts/
+hf_upload/
+
+# --- local training outputs
+*.log
+train_log.txt
+training_logs.txt
+training_metrics.csv
+eval_metrics.csv
+loss_curves.png
+
+# --- web app downloads and recording scratch space
+app/assets/
+docs/screenshots/_video/
+# --- local tooling state
+replay_cache.json
+reorg_manifest.json
+.trackio/
 
 
