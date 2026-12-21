@@ -67,7 +67,7 @@ The retrieval-augmented model is trained on prompts built exactly the way the ap
 ### Pretraining
 729,562,657 training tokens from 7,053,893 documents; 4 epochs (12,712 steps), effective batch 224 sequences of 1,024 tokens, learning rate 6e-4 with cosine decay, bf16 autocast on one A100-40GB. Held-out loss at the last evaluation: **3.5497** (perplexity 34.8) on 11.7M unseen tokens.
 
-<p align="center"><img src="https://raw.githubusercontent.com/hagora30/JabartiLLM/main/docs/charts/pretraining-summary.png" alt="Pretraining summary: four epochs, 729.6 million tokens, final held-out loss 3.5497 and perplexity 34.8" width="92%"></p>
+![Pretraining summary: four epochs, 729.6 million tokens, final held-out loss 3.5497 and perplexity 34.8](docs/charts/pretraining-summary.png)
 
 ### Tokenizer
 Tokens per word on 3,000 Arabic and 3,000 English texts (lower is better):
@@ -81,7 +81,7 @@ Tokens per word on 3,000 Arabic and 3,000 English texts (lower is better):
 | Qwen2.5-0.5B | 151,665 | 2.27 | 1.46 |
 | GPT-2 | 50,257 | 5.80 | 1.43 |
 
-<p align="center"><img src="https://raw.githubusercontent.com/hagora30/JabartiLLM/main/docs/charts/tokenizer-fertility.png" alt="Arabic and English tokens per word across six tokenizers, with Jabarti highlighted" width="100%"></p>
+![Arabic and English tokens per word across six tokenizers, with Jabarti highlighted](docs/charts/tokenizer-fertility.png)
 
 No other tokenizer is near the top in both languages, and the embedding matrix stays at 16M parameters instead of 78M (Qwen-sized vocabulary). *Caveat:* the test text is Egypt-focused Q&A, close to this tokenizer's training domain.
 
@@ -95,7 +95,7 @@ No other tokenizer is near the top in both languages, and the embedding matrix s
 | 64 | 2.10M | 2.4031 |
 | **256** | 8.39M | **2.3585** |
 
-<p align="center"><img src="https://raw.githubusercontent.com/hagora30/JabartiLLM/main/docs/charts/finetune-rank-ablation.png" alt="Best held-out answer loss across four LoRA ranks after 15 epochs" width="92%"></p>
+![Best held-out answer loss across four LoRA ranks after 15 epochs](docs/charts/finetune-rank-ablation.png)
 
 Rank mattered more than training length: rank 256 at 15 epochs (≈ $0.8 of compute) finished at 2.361, ahead of rank 64 at 100 epochs (≈ $5.6), which bottomed out near epoch 50 at 2.3823 and ended at 2.3908.
 
