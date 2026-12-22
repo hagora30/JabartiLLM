@@ -31,9 +31,9 @@ The web app runs the real checkpoints and the real retrieval index. Answers stre
 
 | Compare mode | Passages and exact prompt |
 | --- | --- |
-| <img src="docs/screenshots/02-compare-arabic.png" alt="Compare mode: closed-book and with-sources answers side by side"> | <img src="docs/screenshots/03-sources-and-prompt.png" alt="Retrieved passages with similarity scores and the prompt inspector"> |
+| <img src="docs/screenshots/02-compare-arabic.png" alt="Compare mode: closed-book and with-sources answers side by side" width="480"> | <a href="docs/screenshots/03-sources-and-prompt.png"><img src="docs/screenshots/03-sources-and-prompt-readme.png" alt="The exact prompt sent to the model, including closed-book and with-sources prompts" width="480"></a> |
 | **English, with sources** | **A failure case, left in on purpose** |
-| <img src="docs/screenshots/04-with-sources-english.png" alt="English question answered with retrieved sources"> | <img src="docs/screenshots/05-failure-case.png" alt="A question where retrieval missed and the answers are wrong"> |
+| <img src="docs/screenshots/04-with-sources-english.png" alt="English question answered with retrieved sources" width="480"> | <img src="docs/screenshots/05-failure-case.png" alt="A question where retrieval missed and the answers are wrong" width="480"> |
 
 <sub>Screenshots and the recording are produced by [`tools/capture_demo.py`](tools/capture_demo.py), which drives the running app, refuses to run against the mock backend, and records whatever the model actually outputs. Questions come from articles held out of fine-tuning.</sub>
 
@@ -119,6 +119,8 @@ Dense retrieval with `multilingual-e5-small` (Arabic spelling normalised) over 9
 | All | 59.9 | 86.9 | **94.1** | 97.7 |
 | Arabic | 53.6 | 84.9 | 93.3 | 97.4 |
 | English | 91.3 | 96.6 | 98.1 | 99.2 |
+
+![Retrieval recall at top 1, 3, 5, and 10 across 6,000 questions](docs/charts/retrieval-recall.png)
 
 ### Controlled RAG experiment
 1,500 articles were held out entirely. Two models start from the same pretrained weights and train on the same remaining articles with identical settings; one sees the question only, the other sees the question plus the top-3 retrieved passages. Evaluation: 4,840 questions from the unseen articles, answer bits/byte (lower is better).
