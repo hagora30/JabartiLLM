@@ -1,0 +1,16 @@
+services:
+  jabarti:
+    build: .
+    image: jabarti:local
+    ports:
+      - "8000:8000"
+    environment:
+      JABARTI_DEVICE: cpu
+      HF_HOME: /root/.cache/huggingface
+    volumes:
+      - ./app/assets:/workspace/app/assets:ro
+      - huggingface-cache:/root/.cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  huggingface-cache:
