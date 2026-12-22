@@ -158,6 +158,17 @@ python -m app                                      # http://127.0.0.1:8000
 
 `python -m app --mock` starts the interface with a placeholder backend for front-end work; it is clearly labelled in the UI and the capture tool refuses to record it. Tests (no GPU or weights needed): `pytest tests`.
 
+### Docker
+
+The image contains the app and model code. Download the model checkpoints and retrieval files into `app/assets/` first, then build and run the CPU container:
+
+```bash
+python app/scripts/download_assets.py
+docker compose up --build
+```
+
+The app is available at `http://localhost:8000`. The assets are mounted read-only from the host, and the Hugging Face embedding model uses a persistent Docker volume cache.
+
 ## Repository layout
 
 | Folder | Contents |
