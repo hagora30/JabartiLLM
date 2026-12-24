@@ -13,7 +13,7 @@
 
 | Stage | What was built | Measured result |
 | --- | --- | --- |
-| **Model** | 8-layer GPT, 512-wide, 8 heads, 1,024-token context, written from scratch in PyTorch | **42.1M parameters** |
+| **Model** | 8-layer GPT, 512-wide, 8 heads, 1,024-token context, written from scratch in PyTorch ([model card](https://huggingface.co/hagora-30/jabarti-42m)) | **42.1M parameters** |
 | **Tokenizer** | 32k byte-pair vocabulary trained on the bilingual corpus | **1.43** tokens/word in Arabic, **1.44** in English |
 | **Pretraining** | 729.6M tokens (7.05M documents), 4 epochs, bf16 on one A100 | held-out loss **3.55** (perplexity 34.8) |
 | **Instruction tuning** | Hand-written LoRA on 57,488 Q&A pairs | answer perplexity **33.2 → 10.7** |
